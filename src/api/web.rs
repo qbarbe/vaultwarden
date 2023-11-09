@@ -15,7 +15,7 @@ use serde_json::Value;
 
 use crate::{
     CONFIG,
-    api::{ApiResult, EmptyResult, core::now},
+    api::{EmptyResult, core::now},
     auth::decode_file_download,
     crypto::sha256_hex,
     db::{
@@ -59,13 +59,8 @@ pub fn catchers() -> Vec<Catcher> {
 }
 
 #[catch(404)]
-fn not_found() -> ApiResult<Html<String>> {
-    // Return the page
-    let json = json!({
-        "urlpath": CONFIG.domain_path()
-    });
-    let text = CONFIG.render_template("404", &json)?;
-    Ok(Html(text))
+async fn not_found() -> Cached<Option<NamedFile>> {
+    Cached::short(NamedFile::open(Path::new(&CONFIG.web_vault_folder()).join("404.html")).await.ok(), false)
 }
 
 struct CssCache {
