@@ -19,15 +19,15 @@
 # - From https://hub.docker.com/r/qbarbe/web-vault/tags,
 #   click the tag name to view the digest of the image it currently points to.
 # - From the command line:
-#     $ docker pull docker.io/qbarbe/web-vault:v2026.6.4
-#     $ docker image inspect --format "{{.RepoDigests}}" docker.io/qbarbe/web-vault:v2026.6.4
-#     [docker.io/qbarbe/web-vault@sha256:98c576c11fc7e027c24e0b01c8c86cfd08c502b1b20cef8d730d59a414e3384e]
+#     $ docker pull docker.io/qbarbe/web-vault:v2026.10.1
+#     $ docker image inspect --format "{{.RepoDigests}}" docker.io/qbarbe/web-vault:v2026.10.1
+#     [docker.io/qbarbe/web-vault@sha256:24a7f2e7c08694b1d5cda3b170e24afc589474bd6a9543c3f12a146603bd5d0f]
 #
 # - Conversely, to get the tag name from the digest:
-#     $ docker image inspect --format "{{.RepoTags}}" docker.io/qbarbe/web-vault@sha256:98c576c11fc7e027c24e0b01c8c86cfd08c502b1b20cef8d730d59a414e3384e
-#     [docker.io/qbarbe/web-vault:v2026.6.4]
+#     $ docker image inspect --format "{{.RepoTags}}" docker.io/qbarbe/web-vault@sha256:24a7f2e7c08694b1d5cda3b170e24afc589474bd6a9543c3f12a146603bd5d0f
+#     [docker.io/qbarbe/web-vault:v2026.10.1]
 #
-FROM --platform=linux/amd64 docker.io/qbarbe/web-vault@sha256:98c576c11fc7e027c24e0b01c8c86cfd08c502b1b20cef8d730d59a414e3384e AS vault
+FROM --platform=linux/amd64 docker.io/qbarbe/web-vault@sha256:24a7f2e7c08694b1d5cda3b170e24afc589474bd6a9543c3f12a146603bd5d0f AS vault
 
 ########################## Cross Compile Docker Helper Scripts ##########################
 ## We use the linux/amd64 no matter which Build Platform, since these are all bash scripts
