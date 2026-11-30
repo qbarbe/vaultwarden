@@ -15,7 +15,7 @@ use serde_json::Value;
 
 use crate::{
     CONFIG,
-    api::{EmptyResult, core::now},
+    api::{ApiResult, EmptyResult, core::now},
     auth::decode_file_download,
     crypto::sha256_hex,
     db::{
@@ -59,10 +59,14 @@ pub fn catchers() -> Vec<Catcher> {
 }
 
 #[catch(404)]
-async fn not_found() -> Cached<Option<NamedFile>> {
-    Cached::short(NamedFile::open(Path::new(&CONFIG.web_vault_folder()).join("404.html")).await.ok(), false)
+fn not_found() -> ApiResult<Html<String>> {
+    // Return the page
+    let json = json!({
+        "urlpath": CONFIG.domain_path()
+    });
+    let text = CONFIG.render_template("404", &json)?;
+    Ok(Html(text))
 }
-
 struct CssCache {
     css: String,
     etag: String,
@@ -280,7 +284,6 @@ pub struct StaticFile {
 
 pub static STATIC_FILES: LazyLock<HashMap<&'static str, StaticFile>> = LazyLock::new(|| {
     [
-        ("404.png", ContentType::PNG, &include_bytes!("../static/images/404.png")[..]),
         ("mail-github.png", ContentType::PNG, &include_bytes!("../static/images/mail-github.png")[..]),
         ("logo-gray.png", ContentType::PNG, &include_bytes!("../static/images/logo-gray.png")[..]),
         ("error-x.svg", ContentType::SVG, &include_bytes!("../static/images/error-x.svg")[..]),
